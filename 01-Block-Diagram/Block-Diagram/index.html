@@ -29,7 +29,7 @@
 
     
       
-        <title>Individual Block Diagram - EGR 304 Clay Data Sheet</title>
+        <title>Block Diagram - EGR 304 Clay Data Sheet</title>
       
     
     
@@ -118,7 +118,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Individual Block Diagram
+              Block Diagram
             
           </span>
         </div>
@@ -504,7 +504,7 @@
           
   
   <span class="md-ellipsis">
-    Individual Block Diagram
+    Block Diagram
   </span>
   
 
@@ -515,7 +515,7 @@
         
   
   <span class="md-ellipsis">
-    Individual Block Diagram
+    Block Diagram
   </span>
   
 
@@ -562,18 +562,18 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#design-decisions" class="md-nav__link">
+  <a href="#team-command-logic" class="md-nav__link">
     <span class="md-ellipsis">
-      Design Decisions
+      Team Command Logic
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#remaining-design-work" class="md-nav__link">
+  <a href="#design-decisions" class="md-nav__link">
     <span class="md-ellipsis">
-      Remaining Design Work
+      Design Decisions
     </span>
   </a>
   
@@ -979,18 +979,18 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#design-decisions" class="md-nav__link">
+  <a href="#team-command-logic" class="md-nav__link">
     <span class="md-ellipsis">
-      Design Decisions
+      Team Command Logic
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#remaining-design-work" class="md-nav__link">
+  <a href="#design-decisions" class="md-nav__link">
     <span class="md-ellipsis">
-      Remaining Design Work
+      Design Decisions
     </span>
   </a>
   
@@ -1019,15 +1019,20 @@
   
 
 
-  <h1>Individual Block Diagram</h1>
+  <h1>Block Diagram</h1>
 
+<hr />
+<p>title: Individual Block Diagram
+tags:
+- Block Diagram
+- Pump Control</p>
+<hr />
 <h2 id="overview">Overview</h2>
-<p>My subsystem controls the Fill-A-Bot water pump. The main control board sends two digital command signals through the ribbon connector: CMD0 connects to RC3, and CMD1 connects to RC2. Ribbon pin 8 provides a common ground between boards.</p>
-<p>The PIC18F57Q43 Curiosity Nano reads these inputs and controls the MOSFET through RA2. The MOSFET switches the pump’s connection to ground. The gate resistor limits current during switching, and the pull-down resistor keeps the MOSFET off when the control output is not driving it. The 1N5822 flyback diode provides a path for motor current when the MOSFET switches off, limiting the voltage spike.</p>
-<p>The barrel jack supplies power locally. The L7805 provides a 5V supply for the control electronics, while the pump uses the motor supply directly. Power is not supplied through the ribbon connector.</p>
+<p>My subsystem controls the Fill-A-Bot water pump using a PIC18F57Q43 Curiosity Nano and a DRV8871 H-bridge motor driver.</p>
+<p>The main control board sends two digital command signals through the 8-pin ribbon connector. The microcontroller reads these signals and controls the motor driver through RD6 and RD7.</p>
+<p>The board is powered locally through a 9 V DC barrel jack. The L7805 voltage regulator provides 5 V to the microcontroller, while the DRV8871 uses the 9 V motor supply.</p>
 <h2 id="individual-block-diagram">Individual Block Diagram</h2>
-<p><img alt="Fill-A-Bot Pump Control Block Diagram" src="../Clays-block-diagram%281%29.drawio.png" /></p>
-<p><a href="../Clays-block-diagram-source.zip">Download the editable diagram and source image ZIP</a></p>
+<p><img alt="Fill-A-Bot Pump Control Block Diagram" src="../clays%20diagram.drawio%281%29.png" /></p>
 <h2 id="connections">Connections</h2>
 <table>
 <thead>
@@ -1038,42 +1043,87 @@
 </thead>
 <tbody>
 <tr>
-<td>Ribbon pin 1 → RC3</td>
-<td>CMD0 digital input</td>
-</tr>
-<tr>
-<td>Ribbon pin 2 → RC2</td>
+<td>Ribbon pin 1 - RC2</td>
 <td>CMD1 digital input</td>
 </tr>
 <tr>
-<td>Ribbon pin 8 → GND</td>
+<td>Ribbon pin 2 - RC3</td>
+<td>CMD0 digital input</td>
+</tr>
+<tr>
+<td>Ribbon pin 8 - GND</td>
 <td>Common ground between boards</td>
 </tr>
 <tr>
-<td>L7805 output → VTG</td>
-<td>Planned 5V board supply; external-power configuration must be verified</td>
+<td>L7805 output - VTG</td>
+<td>Regulated 5 V supply</td>
 </tr>
 <tr>
-<td>RA2 → MOSFET gate circuit</td>
-<td>Motor control output</td>
+<td>RD7 - IN1</td>
+<td>Motor driver control</td>
+</tr>
+<tr>
+<td>RD6 - IN2</td>
+<td>Motor driver control</td>
+</tr>
+<tr>
+<td>JP1 - RA2</td>
+<td>Active-low pump enable</td>
+</tr>
+<tr>
+<td>DRV8871 OUT1 and OUT2</td>
+<td>Pump motor connections</td>
+</tr>
+<tr>
+<td>9 V - VM</td>
+<td>Motor driver power supply</td>
+</tr>
+</tbody>
+</table>
+<h2 id="team-command-logic">Team Command Logic</h2>
+<table>
+<thead>
+<tr>
+<th>CMD1</th>
+<th>CMD0</th>
+<th>Pump Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>Stop</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>Forward</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>Stop</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>Stop</td>
 </tr>
 </tbody>
 </table>
 <h2 id="design-decisions">Design Decisions</h2>
-<p>The main controller sends a two-bit pump command, written as C1 C0. Ribbon pin 1 carries C1 to RC3, and ribbon pin 2 carries C0 to RC2. The commands are 00 = Stop, 01 = Run, 10 = Stop, and 11 = Stop. The pump runs only while the command is 01. Ribbon pin 8 provides common ground.</p>
-<p>The motor uses a separate power path because it requires more current than a microcontroller pin can supply. All control and motor grounds share a common reference.</p>
-<h2 id="remaining-design-work">Remaining Design Work</h2>
-<p>The current single-MOSFET circuit supports one-direction operation. An H-bridge is still needed to meet the forward-and-reverse requirement.</p>
-<p>The diagram currently shows a 12V supply. This must be reconciled with the project’s specified 9V adapter before the power design is finalized. Motor current, regulator heating, and the Curiosity Nano external-power configuration also need verification.</p>
+<p>The DRV8871 H-bridge replaces the original MOSFET design to allow bidirectional motor control.</p>
+<p>A 68 kΩ current-limit resistor sets the approximate motor driver current limit to 0.94 A.</p>
+<p>The pump uses a separate motor power path because it requires more current than the microcontroller can supply directly. All control and motor grounds share a common reference.</p>
+<p>Power is not supplied through the team ribbon connector.</p>
+<p>Manual forward and reverse operation were included for individual subsystem verification. Team communication uses 01 to start the pump and 00 to stop it.</p>
 
 
 
 
 
 
-
-  
-  
 
 
 
