@@ -1,3 +1,4 @@
+
 ---
 title: Individual Block Diagram
 tags:
@@ -7,35 +8,47 @@ tags:
 
 ## Overview
 
-My subsystem controls the Fill-A-Bot water pump. The main control board sends two digital command signals through the ribbon connector: CMD0 connects to RC3, and CMD1 connects to RC2. Ribbon pin 8 provides a common ground between boards.
+My subsystem controls the Fill-A-Bot water pump using a PIC18F57Q43 Curiosity Nano and a DRV8871 H-bridge motor driver.
 
-The PIC18F57Q43 Curiosity Nano reads these inputs and controls the MOSFET through RA2. The MOSFET switches the pump’s connection to ground. The gate resistor limits current during switching, and the pull-down resistor keeps the MOSFET off when the control output is not driving it. The 1N5822 flyback diode provides a path for motor current when the MOSFET switches off, limiting the voltage spike.
+The main control board sends two digital command signals through the 8-pin ribbon connector. The microcontroller reads these signals and controls the motor driver through RD6 and RD7.
 
-The barrel jack supplies power locally. The L7805 provides a 5V supply for the control electronics, while the pump uses the motor supply directly. Power is not supplied through the ribbon connector.
+The board is powered locally through a 9 V DC barrel jack. The L7805 voltage regulator provides 5 V to the microcontroller, while the DRV8871 uses the 9 V motor supply.
 
 ## Individual Block Diagram
 
-![Fill-A-Bot Pump Control Block Diagram](Clays-block-diagram(1).drawio.png)
-
-[Download the editable diagram and source image ZIP](Clays-block-diagram-source.zip)
+![Fill-A-Bot Pump Control Block Diagram](clays%20diagram.drawio%281%29.png)
 
 ## Connections
 
 | Connection | Purpose |
 |---|---|
-| Ribbon pin 1 → RC3 | CMD0 digital input |
-| Ribbon pin 2 → RC2 | CMD1 digital input |
-| Ribbon pin 8 → GND | Common ground between boards |
-| L7805 output → VTG | Planned 5V board supply; external-power configuration must be verified |
-| RA2 → MOSFET gate circuit | Motor control output |
+| Ribbon pin 1 - RC2 | CMD1 digital input |
+| Ribbon pin 2 - RC3 | CMD0 digital input |
+| Ribbon pin 8 - GND | Common ground between boards |
+| L7805 output - VTG | Regulated 5 V supply |
+| RD7 - IN1 | Motor driver control |
+| RD6 - IN2 | Motor driver control |
+| JP1 - RA2 | Active-low pump enable |
+| DRV8871 OUT1 and OUT2 | Pump motor connections |
+| 9 V - VM | Motor driver power supply |
+
+## Team Command Logic
+
+| CMD1 | CMD0 | Pump Function |
+|---|---|---|
+| 0 | 0 | Stop |
+| 0 | 1 | Forward |
+| 1 | 0 | Stop |
+| 1 | 1 | Stop |
 
 ## Design Decisions
-The main controller sends a two-bit pump command, written as C1 C0. Ribbon pin 1 carries C1 to RC3, and ribbon pin 2 carries C0 to RC2. The commands are 00 = Stop, 01 = Run, 10 = Stop, and 11 = Stop. The pump runs only while the command is 01. Ribbon pin 8 provides common ground.
- 
-The motor uses a separate power path because it requires more current than a microcontroller pin can supply. All control and motor grounds share a common reference.
 
-## Remaining Design Work
+The DRV8871 H-bridge replaces the original MOSFET design to allow bidirectional motor control.
 
-The current single-MOSFET circuit supports one-direction operation. An H-bridge is still needed to meet the forward-and-reverse requirement.
+A 68 kΩ current-limit resistor sets the approximate motor driver current limit to 0.94 A.
 
-The diagram currently shows a 12V supply. This must be reconciled with the project’s specified 9V adapter before the power design is finalized. Motor current, regulator heating, and the Curiosity Nano external-power configuration also need verification.
+The pump uses a separate motor power path because it requires more current than the microcontroller can supply directly. All control and motor grounds share a common reference.
+
+Power is not supplied through the team ribbon connector.
+
+Manual forward and reverse operation were included for individual subsystem verification. Team communication uses 01 to start the pump and 00 to stop it.
