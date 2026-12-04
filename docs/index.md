@@ -29,9 +29,15 @@ My board also includes its own barrel-jack power input, a fuse, a voltage regula
 
 The schematic includes the DRV8871 H-bridge in place of the original single-MOSFET motor driver. The H-bridge was selected because the design needs to control the motor in both forward and reverse directions.
 
-The current schematic and written power budget use a nominal **12 V** supply. The final supply voltage still needs to be confirmed against the project requirements. The pump's operating and startup current, the driver current-limit setting, and the pump's behavior in reverse also need to be verified through testing.
+## Current Design Status
 
-The next step is to complete and verify the PCB layout for manufacturing.
+The pump-control PCB has been manufactured, assembled, programmed, and tested. The final design uses a DRV8871 H-bridge motor driver instead of the original MOSFET design.
+
+The board operates from a 9 V power supply, with a regulated 5 V supply for the PIC18F57Q43 Curiosity Nano. The measured supply voltages and 68 kΩ current-limit resistor were verified during subsystem testing.
+
+The pump-control board was successfully integrated with the main controller and demonstrated pump operation during system testing. The final design supports direct digital communication between subsystems through a ribbon cable.
+
+Forward and reverse pump operation and motor current were verified during subsystem testing. The completed pump-control board successfully operated within the integrated Fill-A-Bot system.
 
 ## Design Documentation
 
