@@ -16,7 +16,7 @@ I designed the subsystem around three main requirements: reliable motor control,
 
 ## Schematic
 
-![Fill-A-Bot Pump Control Schematic](CB_Pump_Control(1).png)
+![Fill-A-Bot Pump Control Schematic](CB_Pump_Control.svg)
 
 [View Full-Resolution Schematic PDF](CB_Pump_Control.pdf)
 
@@ -93,6 +93,6 @@ I'll also check regulator heating, motor stopping behavior, and whether reversin
 
 ## Design Files
 
-- [Schematic Image](CB_Pump_Control(1).png)
+- [Schematic Image](CB_Pump_Control.svg)
 - [Schematic PDF](CB_Pump_Control.pdf)
 - [KiCad Project ZIP](CB_Pump_Control.zip)
