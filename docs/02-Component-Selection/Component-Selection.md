@@ -251,3 +251,19 @@ The design progressed from a basic MOSFET switching circuit to an assembled and 
 The completed hardware was successfully demonstrated during subsystem testing and team integration.
 
 Future revisions will focus on improving power protection, assembly reliability, debugging features, and mechanical integration.
+## Final Microcontroller Pin Assignments
+
+| PIC Pin | Direction | Function |
+|---|---|---|
+| RA2 | Input | JP1 active-low pump enable |
+| RB4 | Input | Direction selection button |
+| RC2 | Input | Team communication |
+| RC3 | Input | Team communication |
+| RD0 | Output | Debug status LED |
+| RD1 | Input | Manual pump activation button |
+| RD6 | Output | Motor driver control |
+| RD7 | Output | Motor driver control |
+
+These GPIO assignments are based on the final MPLAB X firmware used for subsystem verification and team integration.
+
+The pump enable jumper must be installed for motor operation. Manual polarity reversal is supported during individual testing, while the team controller provides automatic pump start and stop commands.
