@@ -1,54 +1,77 @@
 # Fill-A-Bot Pump Control
 
-**Clay Belsher | EGR 304**
+**Clay Belsher | EGR 304 | Fall 2026**
 
 ## Project Summary
 
-Fill-A-Bot is an automated water-dispensing system designed to fill a container to a selected amount. The main controller coordinates the user controls, measurement subsystems, and pump board to start dispensing and stop at the target.
+Fill-A-Bot is an automated water-dispensing system designed to fill a container to a selected amount. The main controller coordinates the user interface, measurement subsystems, and pump control board.
 
-My responsibility is the pump-control subsystem. My board receives commands from the main controller and controls the pump motor used to move water from the reservoir.
+My responsibility is the design, manufacturing, programming, and testing of the pump-control subsystem.
 
 ## My Contribution
 
-My pump-control board uses a **PIC18F57Q43 Curiosity Nano** to receive and interpret two digital command signals from the main controller. The PIC then sends control signals to a **DRV8871 H-bridge motor driver**, which controls the direction of the pump motor.
+My pump-control board uses a **PIC18F57Q43 Curiosity Nano** and a **DRV8871 H-bridge motor driver** to control the water pump.
 
-The subsystem uses the following two-bit commands:
+The subsystem includes independent power distribution, voltage regulation, motor control, digital communication, input protection, and hardware debugging features.
+
+## Final Hardware Specifications
+
+| Parameter | Specification |
+|---|---|
+| Microcontroller | PIC18F57Q43 Curiosity Nano |
+| Motor driver | DRV8871 |
+| Input supply | 9V DC |
+| Control supply | 5V DC |
+| Voltage regulator | L7805 |
+| Current-limit resistor | 68kΩ |
+| Motor current regulation | Approximately 0.94A |
+| Communication | Direct digital signals |
+| Team connector | 8-pin ribbon header |
+| PCB design software | KiCad |
+| Programming software | MPLAB X IDE |
+
+## Team Communication
+
+The final team communication protocol uses digital commands to start and stop the pump.
 
 | Command | Pump Operation |
-| :---: | --- |
+|---|---|
 | 00 | Stop |
-| 01 | Forward |
-| 10 | Reserved / Stop |
-| 11 | Reverse |
+| 01 | Forward / Start |
+| 10 | Stop |
+| 11 | Stop |
 
-These are the commands sent to the PIC, not the direct input states of the DRV8871.
+Electrical polarity reversal was included separately for individual subsystem verification.
 
-My board also includes its own barrel-jack power input, a fuse, a voltage regulator, a ribbon connector for communication, and a debug LED and button. The boards communicate using direct pin-to-pin signals and a shared ground.
+Each subsystem uses its own power supply and shares a common ground through the ribbon connector.
 
-## Current Design Status
+## Final Design Status
 
-The schematic includes the DRV8871 H-bridge in place of the original single-MOSFET motor driver. The H-bridge was selected because the design needs to control the motor in both forward and reverse directions.
+The pump-control PCB was manufactured, assembled, programmed, and tested.
 
-## Current Design Status
+The final hardware successfully operated using a 9V power supply with a regulated 5V control rail.
 
-The pump-control PCB has been manufactured, assembled, programmed, and tested. The final design uses a DRV8871 H-bridge motor driver instead of the original MOSFET design.
-
-The board operates from a 9 V power supply, with a regulated 5 V supply for the PIC18F57Q43 Curiosity Nano. The measured supply voltages and 68 kΩ current-limit resistor were verified during subsystem testing.
-
-The pump-control board was successfully integrated with the main controller and demonstrated pump operation during system testing. The final design supports direct digital communication between subsystems through a ribbon cable.
-
-Forward and reverse pump operation and motor current were verified during subsystem testing. The completed pump-control board successfully operated within the integrated Fill-A-Bot system.
+The subsystem was successfully integrated with the other Fill-A-Bot boards and demonstrated pump operation during the final team demonstration.
 
 ## Design Documentation
 
 | Page | Contents |
-| --- | --- |
-| [Block Diagram](01-Block-Diagram/Block-Diagram.md) | Subsystem connections, signals, and design decisions |
-| [Component Selection](02-Component-Selection/Component-Selection.md) | Component choices, comparisons, and PIC configuration |
-| [Bill of Materials](03-BOM/BOM.md) | Parts used in the pump-control subsystem |
-| [Schematic](04-Schematic/schematic.md) | Circuit operation, schematic image, PDF, and design files |
-| [Power Budget](05-Power-Budget/Power-Budget.md) | Preliminary current and power calculations |
+|---|---|
+| [Block Diagram](01-Block-Diagram/Block-Diagram.md) | Functional blocks, connections, and communication |
+| [Component Selection](02-Component-Selection/Component-Selection.md) | Component comparisons and design decisions |
+| [Bill of Materials](03-BOM/BOM.md) | Components and purchasing information |
+| [Schematic](04-Schematic/schematic.md) | Circuit design and verification |
+| [Power Budget](05-Power-Budget/Power-Budget.md) | Final 9V power calculations |
+| [PCB Design](06-PCB-Design/PCB.md) | PCB layout, manufacturing, and assembly |
+| [Hardware V2.0](09-Hardware-V2/Hardware-V2.md) | Proposed hardware improvements |
+| [Resources](10-Resources/Resources.md) | Downloadable project files and technical references |
+
+## Final Project Outcome
+
+The completed pump-control subsystem successfully demonstrated its primary function within the integrated Fill-A-Bot system.
+
+The project provided practical experience in schematic design, PCB manufacturing, soldering, embedded programming, hardware troubleshooting, and subsystem integration.
 
 ## Team Project
 
-Visit the [Fill-A-Bot team website](https://egr304-2026-f-201.github.io/) for the overall project design and links to my teammates' individual datasheets.
+Visit the [Fill-A-Bot Team Website](https://egr304-2026-f-201.github.io/) for the complete system design and my teammates' individual documentation.
