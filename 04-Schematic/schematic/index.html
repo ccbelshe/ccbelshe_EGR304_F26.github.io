@@ -813,6 +813,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#final-design-evaluation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Design Evaluation
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#design-files" class="md-nav__link">
     <span class="md-ellipsis">
       Design Files
@@ -1246,6 +1255,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#final-design-evaluation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Design Evaluation
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#design-files" class="md-nav__link">
     <span class="md-ellipsis">
       Design Files
@@ -1277,44 +1295,46 @@
   
 
 
-<hr />
-<p>tags:
-  - Fill-A-Bot
-  - Pump Control
-  - EGR304</p>
-<hr />
 <h1 id="schematic">Schematic</h1>
 <h2 id="overview">Overview</h2>
 <p>My part of the Fill-A-Bot project focuses on controlling the water pump. The circuit uses a PIC18F57Q43 Curiosity Nano to receive commands from the main controller and a DRV8871 H-bridge to control the pump motor.</p>
 <p>I designed the subsystem around three main requirements: reliable motor control, independent power distribution, and straightforward communication with the other boards. The schematic brings these functions together while keeping the higher-current motor circuit separate from the microcontroller's control signals.</p>
+<p>The final circuit was manufactured, assembled, programmed, and successfully demonstrated during team integration.</p>
 <h2 id="schematic_1">Schematic</h2>
 <p><img alt="Fill-A-Bot Pump Control Schematic" src="../CB_Pump_Control.svg" /></p>
 <p><a href="../CB_Pump_Control.pdf">View Full-Resolution Schematic PDF</a></p>
 <p><a href="../CB_Pump_Control.zip">Download KiCad Project ZIP</a></p>
 <h2 id="circuit-design">Circuit Design</h2>
 <h3 id="power-input-and-protection">Power Input and Protection</h3>
-<p>The board has its own DC barrel jack so it can receive power independently of the other subsystems. A 1A slow-blow fuse is included to protect the input against excessive current.</p>
-<p>The design uses a nominal 12V supply for the pump motor. This allows the motor to receive power through the H-bridge without drawing its operating current through the microcontroller.</p>
+<p>The board has its own DC barrel jack so it can receive power independently of the other subsystems. The design includes a 1A slow-blow fuse to protect the input against excessive current.</p>
+<p>The final hardware operates from a nominal 9V DC supply. This allows the motor to receive power through the H-bridge without drawing its operating current through the microcontroller.</p>
+<p>The original design considered a 12V supply, but the completed subsystem successfully operated using 9V.</p>
 <h3 id="voltage-regulation">Voltage Regulation</h3>
 <p>I selected the L7805 regulator to provide a 5V rail for the control electronics. The input and output capacitors help maintain stable operation when the supply experiences changes in load.</p>
-<p>Since the regulator steps 12V down to 5V, heat dissipation is something I'll need to check during testing. I'll also verify the correct external-power configuration for the Curiosity Nano.</p>
+<p>Since the regulator steps 9V down to 5V, the excess electrical energy is dissipated as heat. The estimated regulator power dissipation is approximately 0.514W, as calculated in the Power Budget section.</p>
+<p>The regulated 5V rail was verified during hardware troubleshooting. The external-power configuration of the Curiosity Nano was also an important consideration during programming and testing.</p>
 <h3 id="microcontroller">Microcontroller</h3>
-<p>The PIC18F57Q43 Curiosity Nano handles the control logic for the subsystem. It reads the incoming digital commands and determines whether the pump should stop, run forward, or run in reverse.</p>
-<p>Using the PIC for command processing also gives me flexibility to adjust the motor-control behavior in firmware without changing the communication method between boards.</p>
+<p>The PIC18F57Q43 Curiosity Nano handles the control logic for the subsystem. It receives incoming digital commands and provides the appropriate control signals to the motor driver.</p>
+<p>Using the PIC for command processing also provides flexibility to adjust the motor-control behavior in firmware without changing the communication method between boards.</p>
+<p>The microcontroller was programmed using MPLAB X IDE and the XC8 compiler.</p>
+<p>During final integration, the microcontroller successfully received the start and stop commands from the main controller and operated the pump accordingly.</p>
 <h3 id="motor-driver">Motor Driver</h3>
-<p>I selected the DRV8871 H-bridge because the pump-control subsystem needs to support both forward and reverse motor operation. A single MOSFET can switch the motor on and off, but it cannot reverse the motor's polarity on its own.</p>
+<p>I selected the DRV8871 H-bridge because the pump-control subsystem needs to support motor polarity reversal. A single MOSFET can switch the motor on and off, but it cannot reverse the motor's polarity on its own.</p>
 <p>The DRV8871 handles the motor current while the PIC provides the logic signals. This keeps the high-current switching separate from the microcontroller's GPIO pins.</p>
 <p>The driver uses a 68kΩ current-limit resistor. Based on the DRV8871 current-limit equation:</p>
 <p>I_TRIP = 64 / 68 ≈ 0.94A</p>
-<p>This gives a nominal current-trip threshold of approximately 0.94A. I'll confirm that this setting is appropriate once the pump's actual operating and startup currents have been measured.</p>
+<p>This gives a nominal current regulation threshold of approximately 0.94A. The installed resistor value was verified during hardware troubleshooting.</p>
+<p>The 0.1µF bypass capacitor and 47µF bulk capacitor support stable operation of the motor driver supply.</p>
+<p>The H-bridge allows electrical polarity reversal, although the mechanical construction of the pump determines whether reversing the motor changes the direction of water flow.</p>
+<p>The motor driver successfully operated the pump during subsystem testing and the final team demonstration.</p>
 <p><a href="https://www.ti.com/lit/ds/symlink/drv8871.pdf">DRV8871 Datasheet</a></p>
 <h2 id="motor-control-logic">Motor Control Logic</h2>
-<p>The subsystem receives two digital command signals from the main controller. I chose a simple two-bit command structure because it provides the required operating states without needing a more complicated communication protocol.</p>
+<p>The subsystem was designed to receive two digital command signals from the main controller. I chose a simple two-bit command structure because it provides the required operating states without needing a more complicated communication protocol.</p>
 <table>
 <thead>
 <tr>
 <th>Command</th>
-<th>Operation</th>
+<th>Intended Operation</th>
 </tr>
 </thead>
 <tbody>
@@ -1324,7 +1344,7 @@
 </tr>
 <tr>
 <td>01</td>
-<td>Forward</td>
+<td>Forward / Start</td>
 </tr>
 <tr>
 <td>10</td>
@@ -1336,7 +1356,8 @@
 </tr>
 </tbody>
 </table>
-<p>The PIC interprets these commands and sets the DRV8871 inputs accordingly. These are the subsystem commands, not the driver's direct input truth table.</p>
+<p>These are the intended subsystem commands, not the driver's direct input truth table.</p>
+<p>During final integration, the primary operating requirement was starting and stopping the pump in response to commands from the main controller.</p>
 <h2 id="team-communication">Team Communication</h2>
 <p>The board communicates with the main controller through an eight-pin ribbon connector. Following the class interface requirements, the connector reserves five pins for digital signals, two for analog signals, and one for ground.</p>
 <table>
@@ -1363,10 +1384,63 @@
 </table>
 <p>Communication is handled through direct pin-to-pin connections rather than UART or I2C. This keeps the interface simple and allows the boards to exchange logic signals without additional communication hardware.</p>
 <p>Each subsystem also has its own power input, so the ribbon connector is used for communication and a common ground reference rather than distributing power between boards.</p>
+<p>The ribbon connector continuity was verified before final system integration.</p>
 <h2 id="debugging-and-testing">Debugging and Testing</h2>
-<p>I included a debug LED, pushbutton, and spare GPIO connections to make troubleshooting easier as the hardware is assembled.</p>
-<p>Once the components arrive, I'll start by checking the power rails and confirming that the PIC responds correctly to the incoming commands. From there, I'll test the H-bridge with the pump and measure its current during normal operation and startup.</p>
-<p>I'll also check regulator heating, motor stopping behavior, and whether reversing the motor produces the intended fluid movement. These tests will help determine whether any changes are needed before the final PCB design.</p>
+<p>I included a debug LED, pushbutton, test points, and spare GPIO connections to make troubleshooting easier during hardware assembly and testing.</p>
+<p>The following electrical and functional checks were performed during development:</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Motor supply voltage</td>
+<td>Nominal 9V verified</td>
+</tr>
+<tr>
+<td>Control supply voltage</td>
+<td>5V verified</td>
+</tr>
+<tr>
+<td>Ground continuity</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Ribbon connector continuity</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Current-limit resistor</td>
+<td>68kΩ verified</td>
+</tr>
+<tr>
+<td>Microcontroller programming</td>
+<td>Successful</td>
+</tr>
+<tr>
+<td>Pump operation</td>
+<td>Successful</td>
+</tr>
+<tr>
+<td>Team communication</td>
+<td>Successful</td>
+</tr>
+<tr>
+<td>Integrated system demonstration</td>
+<td>Successful</td>
+</tr>
+</tbody>
+</table>
+<p>During development, the original Curiosity Nano stopped functioning and required replacement. After installing the replacement microcontroller, the subsystem successfully operated the pump.</p>
+<p>The debug LED also experienced reliability issues during development. Improving the LED circuit and power protection are proposed changes for Hardware V2.0.</p>
+<p>Additional measurements of motor startup current, operating current, and regulator temperature would improve future hardware revisions.</p>
+<h2 id="final-design-evaluation">Final Design Evaluation</h2>
+<p>The completed schematic provided the foundation for the manufactured pump control PCB.</p>
+<p>The combination of independent power distribution, regulated control voltage, digital communication, and H-bridge motor control allowed the subsystem to perform its primary function within the Fill-A-Bot system.</p>
+<p>The final hardware successfully demonstrated pump operation and communication with the other subsystems.</p>
 <h2 id="design-files">Design Files</h2>
 <ul>
 <li><a href="../CB_Pump_Control.svg">Schematic Image</a></li>
@@ -1379,6 +1453,9 @@
 
 
 
+
+  
+  
 
 
 
