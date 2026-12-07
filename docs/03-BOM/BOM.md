@@ -1,4 +1,3 @@
-
 ---
 title: Bill of Materials
 tags:
@@ -11,13 +10,15 @@ tags:
 
 ## Overview
 
-This is the bill of materials for my Fill-A-Bot pump-control subsystem. It includes the components from my KiCad schematic, the parts needed for the pump assembly, and the hardware being ordered for testing.
+This is the final bill of materials for my Fill-A-Bot pump-control subsystem. It includes the components from my KiCad schematic, the parts required for the pump assembly, and the additional hardware used during development and testing.
 
-Most of the basic components are already available in the lab. The larger components and connectors are included in the purchase requests.
+Most of the basic components were available through lab stock or existing component supplies. The larger components and connectors were included in the original purchase requests.
+
+The completed subsystem was manufactured, assembled, programmed, and successfully integrated with the other Fill-A-Bot subsystems.
 
 ## Complete Bill of Materials
 
-| Reference | Component / Value | Design Qty | Purchase Qty | Source / Status |
+| Reference | Component / Value | Design Qty | Original Purchase Qty | Source |
 |---|---|---:|---:|---|
 | C1 | 0.33 uF, 25V capacitor | 1 | 0 | Lab supplied |
 | C2 | 0.1 uF, 16V capacitor | 1 | 0 | Lab supplied |
@@ -40,90 +41,123 @@ Most of the basic components are already available in the lab. The larger compon
 | TP1 | Test point | 1 | 0 | Lab supplied |
 | TP2, TP3 | Test points | 2 | 0 | Lab supplied |
 | U1 | L7805 5V voltage regulator | 1 | 0 | Lab stock |
-| U2 | PIC18F57Q43 Curiosity Nano | 1 | 0 | Already owned |
+| U2 | PIC18F57Q43 Curiosity Nano | 1 | 0 | Existing board; replacement required |
 | U3 | DRV8871 H-bridge motor driver | 1 | 3 | DigiKey |
 
-The KiCad BOM contains 23 grouped entries representing 24 individual component instances.
+The original KiCad BOM contains 23 grouped entries representing 24 individual component instances.
+
+The design quantity represents the number of components required for one PCB. The original purchase quantity includes components requested for assembly and available spares.
 
 ## Additional Pump Assembly Components
 
-These parts are needed for the pump assembly, connections, and breadboard testing. They are listed separately because they are not all individual components in the KiCad schematic.
+These components support the pump assembly, electrical connections, power distribution, and development process. They are listed separately because they are not all individual components in the KiCad schematic.
 
 | Component | Quantity | Source | Notes |
 |---|---:|---|---|
 | Gikfun EK1912 R385 12V water pump kit | 1 | Amazon | $18.98 |
-| 12V DC power adapter | 1 | Included with pump kit | No separate purchase |
-| Water tubing and fittings | 1 set | Included with pump kit | No separate purchase |
-| Adafruit DRV8871 breakout board | 1 | DigiKey | Breadboard testing |
-| 8-pin IDC ribbon sockets | 4 | DigiKey | For ribbon connections |
+| 12V DC power adapter | 1 | Included with pump kit | Originally considered |
+| 9V DC power adapter | 1 | Available supply | Final operating supply |
+| Water tubing and fittings | 1 set | Included with pump kit | Fluid connections |
+| Adafruit DRV8871 breakout board | 1 | DigiKey | Development and breadboard testing |
+| 8-pin IDC ribbon sockets | 4 | DigiKey | Ribbon connections |
 | 8-conductor ribbon cable | 5 feet | DigiKey | Team communication |
-| 5x20 mm fuse holders | 2 | DigiKey | For the 1A fuse |
+| 5x20 mm fuse holders | 2 | DigiKey | Original purchasing selection |
 
 ## Component Selection
 
 ### Microcontroller
 
-I'm using the PIC18F57Q43 Curiosity Nano for the control logic. It receives signals from the other boards and sends the motor-control signals to the H-bridge.
+The PIC18F57Q43 Curiosity Nano provides the control logic for the pump-control subsystem.
 
-I already have the PIC, so it does not need to be ordered.
+It receives digital signals from the other boards and sends the appropriate motor-control signals to the DRV8871 H-bridge.
+
+The original Curiosity Nano was already available and did not require an initial purchase. During hardware development, the original board stopped functioning and required replacement.
+
+After installing and programming the replacement microcontroller, the pump-control subsystem successfully operated during testing and team integration.
 
 ### Motor Driver
 
-The DRV8871 H-bridge controls the pump motor. It allows the motor to run in either direction, which is needed for the forward and reverse operation.
+The DRV8871 H-bridge controls the pump motor and supports electrical polarity reversal.
 
-Three DRV8871DDAR chips are included in the DigiKey request for the PCB and spares.
+The original MOSFET-based design was replaced with the H-bridge to satisfy the motor polarity reversal requirement.
+
+Three DRV8871DDAR chips were included in the original DigiKey purchase request for PCB assembly and spares.
 
 [DRV8871 Motor Driver - DigiKey](https://www.digikey.com/en/products/detail/texas-instruments/DRV8871DDAR/5639726)
 
-The current-limit resistor is R1, which is 68k ohms.
+The current-limit resistor is R1, which has a resistance of 68k ohms.
 
-The nominal current-trip calculation is:
+The nominal current regulation calculation is:
 
 `I_TRIP = 64 / 68 = 0.94 A`
 
-This value will be checked once the pump is available for testing.
+The installed resistor value was verified during hardware troubleshooting.
+
+The calculated threshold represents the nominal motor current regulation setting rather than the measured operating current of the pump.
+
+The DRV8871 successfully controlled the pump during hardware testing and final integration.
 
 ### Breadboard Testing
 
 The DRV8871DDAR is a surface-mount component, so it cannot plug directly into a breadboard.
 
-One Adafruit DRV8871 breakout board is included in the DigiKey order to make testing easier before assembling the PCB.
+One Adafruit DRV8871 breakout board was included in the original DigiKey purchase request to support preliminary testing before PCB assembly.
 
-The breakout board will be used to test the pump and motor-control signals. Header pins will need to be soldered before using it on a breadboard.
+The breakout board was intended to provide easier access to motor-control signals and power connections during development.
+
+The final manufactured PCB uses the DRV8871DDAR surface-mount component.
 
 ### Fuse Protection
 
-The board uses a 1A slow-blow fuse on the power input.
+The board was designed with a 1A slow-blow fuse on the power input.
 
-Three Littelfuse 0218001.MXP fuses and two fuse holders are included in the DigiKey request.
+Three Littelfuse 0218001.MXP fuses and two fuse holders were included in the original DigiKey purchase request.
 
 [1A Slow-Blow Fuse - DigiKey](https://www.digikey.com/en/products/detail/littelfuse-inc/0218001-MXP/777598)
 
-The fuse rating will be checked against the pump's actual current during testing.
+During assembly, compatibility issues were encountered between the fuse and fuse holder.
+
+Future hardware revisions should improve fuse-holder selection and input protection to simplify assembly and reduce the possibility of electrical damage.
+
+Additional measurements of pump operating and startup current would help verify the appropriate fuse rating.
 
 ### Power Supply
 
-The pump-control subsystem is designed around a 12V DC supply.
+The original pump-control subsystem design considered a 12V DC supply.
 
-The L7805 voltage regulator provides 5V for the control circuitry. The pump kit includes a 12V adapter, so a separate power adapter is not being ordered.
+However, the completed hardware successfully operated using a 9V DC power supply.
+
+The L7805 voltage regulator provides a regulated 5V supply for the microcontroller and supporting control circuitry.
+
+The motor driver receives power from the nominal 9V supply, keeping the higher-current motor load separate from the regulated control supply.
+
+Operating from 9V also reduces the estimated heat dissipation of the linear voltage regulator compared with the original 12V design.
+
+Additional calculations are included in the Power Budget section.
 
 ### Pump
 
 The selected pump is the Gikfun EK1912 R385 12V diaphragm water pump kit.
 
-The kit includes the pump, power adapter, and tubing needed for initial testing.
+The kit includes the pump, power adapter, and tubing needed for the fluid dispensing system.
 
 - Vendor: Amazon
 - Quantity: 1
-- Price: $18.98
+- Original price: $18.98
+- Rated voltage: 12V
+- Final demonstrated supply voltage: 9V
 
 [Gikfun EK1912 Pump Kit - Amazon](https://www.amazon.com/dp/B07DW4WRV8)
+
+Although the pump is rated for 12V operation, successful pump operation was demonstrated using the final 9V system supply.
+
+The pump was connected to the output of the DRV8871 motor driver.
 
 ### Team Communication
 
 The subsystem uses an eight-pin ribbon connector for communication with the other Fill-A-Bot boards.
 
-The planned connections are:
+The team interface assigns the following connections:
 
 - Pins 1-5: Digital signals
 - Pins 6-7: Analog signals
@@ -131,33 +165,87 @@ The planned connections are:
 
 Each board has its own power input. The boards communicate through direct pin-to-pin signals rather than I2C or UART.
 
-The planned motor-control commands are:
+The intended motor-control commands are:
 
 - 00 = Stop
-- 01 = Forward
+- 01 = Forward / Start
+- 10 = Reserved / Stop
 - 11 = Reverse
 
-## Purchasing Plan
+During final integration, the primary operating requirement was starting and stopping the pump in response to the main controller.
 
-The parts that aren't available in the lab are included in two purchase requests.
+The ribbon connector provided the communication signals and shared ground reference required for successful integration.
 
-**DigiKey:** DRV8871 motor drivers, one Adafruit DRV8871 breakout board for breadboard testing, fuses, fuse holders, power connector, pump connector, and ribbon cable components.
+## Purchasing Summary
+
+The original components that were not available through lab stock were included in two purchase requests.
+
+**DigiKey:** DRV8871 motor drivers, one Adafruit DRV8871 breakout board, fuses, fuse holders, power connector, pump connector, and ribbon cable components.
 
 **Amazon:** Gikfun EK1912 R385 12V pump kit, including the power adapter and tubing.
 
-| Vendor | Estimated Cost |
+| Vendor | Original Estimated Cost |
 |---|---:|
 | DigiKey | $42.18 |
 | Amazon | $18.98 |
 | **Total** | **$61.16** |
 
-The purchase requests will be sent to the instructor for approval before ordering. Prices are estimates before tax and shipping.
+The original purchasing estimate does not include taxes, shipping, replacement microcontrollers, or additional components obtained during hardware development.
+
+## Assembly and Component Changes
+
+Several component-related issues were encountered during assembly and testing.
+
+- Additional passive components were obtained during PCB assembly.
+- Fuse-holder compatibility required further investigation.
+- The original Curiosity Nano required replacement.
+- The debug LED circuit experienced reliability issues.
+- The final operating supply was changed from the originally considered 12V supply to 9V.
+
+These experiences helped identify improvements for future hardware revisions.
+
+The primary circuit architecture remained based on the PIC18F57Q43 Curiosity Nano, DRV8871 motor driver, and L7805 voltage regulator.
 
 ## Testing and Verification
 
-Once the parts arrive, I'll test the pump with the motor driver and check the current draw. I'll also verify the 5V regulator output and make sure the ribbon connections work with the other boards.
+Following PCB assembly, electrical and functional checks were performed to verify the operation of the pump-control subsystem.
 
-Any changes needed after testing will be updated in the schematic and BOM.
+| Verification Item | Result |
+|---|---|
+| Nominal 9V motor supply | Verified |
+| Regulated 5V control supply | Verified |
+| Ground continuity | Verified |
+| Ribbon connector continuity | Verified |
+| 68k ohm current-limit resistor | Verified |
+| Microcontroller programming | Successful |
+| Pump operation | Successful |
+| Team communication | Successful |
+| Final system integration | Successful |
+
+The completed subsystem successfully controlled the pump during individual hardware testing and the final team demonstration.
+
+Additional measurements of motor operating current, startup current, and regulator temperature would improve future component selection and power-budget accuracy.
+
+## Future Component Improvements
+
+Future revisions of the pump-control board should consider:
+
+- Improved input voltage protection.
+- A more suitable fuse and fuse-holder combination.
+- Improved LED current-limiting circuitry.
+- More accessible test points.
+- Additional motor current monitoring.
+- Improved mechanical mounting and connector placement.
+
+These improvements are discussed further in the Hardware V2.0 section.
+
+## Conclusion
+
+The final component selections allowed the pump-control subsystem to successfully perform its primary function within the Fill-A-Bot system.
+
+The completed design integrated motor control, voltage regulation, digital communication, and hardware debugging features onto a single manufactured PCB.
+
+The development and assembly process also identified several opportunities to improve component reliability, electrical protection, and ease of assembly in future revisions.
 
 ## Project Information
 
@@ -169,4 +257,4 @@ Any changes needed after testing will be updated in the schematic and BOM.
 
 **Student:** Clay Belsher
 
-The component list was exported from my KiCad schematic and updated to include the parts needed for the pump assembly.
+The component list is based on the original KiCad schematic and the additional components required for pump assembly, development, and testing.
