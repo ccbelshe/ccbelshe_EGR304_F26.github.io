@@ -814,6 +814,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#final-microcontroller-pin-assignments" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Microcontroller Pin Assignments
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1388,6 +1397,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#final-microcontroller-pin-assignments" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Microcontroller Pin Assignments
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1757,6 +1775,60 @@
 <p>The design progressed from a basic MOSFET switching circuit to an assembled and functional H-bridge motor-control PCB.</p>
 <p>The completed hardware was successfully demonstrated during subsystem testing and team integration.</p>
 <p>Future revisions will focus on improving power protection, assembly reliability, debugging features, and mechanical integration.</p>
+<h2 id="final-microcontroller-pin-assignments">Final Microcontroller Pin Assignments</h2>
+<table>
+<thead>
+<tr>
+<th>PIC Pin</th>
+<th>Direction</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RA2</td>
+<td>Input</td>
+<td>JP1 active-low pump enable</td>
+</tr>
+<tr>
+<td>RB4</td>
+<td>Input</td>
+<td>Direction selection button</td>
+</tr>
+<tr>
+<td>RC2</td>
+<td>Input</td>
+<td>Team communication</td>
+</tr>
+<tr>
+<td>RC3</td>
+<td>Input</td>
+<td>Team communication</td>
+</tr>
+<tr>
+<td>RD0</td>
+<td>Output</td>
+<td>Debug status LED</td>
+</tr>
+<tr>
+<td>RD1</td>
+<td>Input</td>
+<td>Manual pump activation button</td>
+</tr>
+<tr>
+<td>RD6</td>
+<td>Output</td>
+<td>Motor driver control</td>
+</tr>
+<tr>
+<td>RD7</td>
+<td>Output</td>
+<td>Motor driver control</td>
+</tr>
+</tbody>
+</table>
+<p>These GPIO assignments are based on the final MPLAB X firmware used for subsystem verification and team integration.</p>
+<p>The pump enable jumper must be installed for motor operation. Manual polarity reversal is supported during individual testing, while the team controller provides automatic pump start and stop commands.</p>
 
 
 
