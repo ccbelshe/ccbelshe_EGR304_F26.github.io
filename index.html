@@ -526,18 +526,27 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#current-design-status" class="md-nav__link">
+  <a href="#final-hardware-specifications" class="md-nav__link">
     <span class="md-ellipsis">
-      Current Design Status
+      Final Hardware Specifications
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#current-design-status_1" class="md-nav__link">
+  <a href="#team-communication" class="md-nav__link">
     <span class="md-ellipsis">
-      Current Design Status
+      Team Communication
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-design-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Design Status
     </span>
   </a>
   
@@ -547,6 +556,15 @@
   <a href="#design-documentation" class="md-nav__link">
     <span class="md-ellipsis">
       Design Documentation
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-project-outcome" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Project Outcome
     </span>
   </a>
   
@@ -1084,18 +1102,27 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#current-design-status" class="md-nav__link">
+  <a href="#final-hardware-specifications" class="md-nav__link">
     <span class="md-ellipsis">
-      Current Design Status
+      Final Hardware Specifications
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#current-design-status_1" class="md-nav__link">
+  <a href="#team-communication" class="md-nav__link">
     <span class="md-ellipsis">
-      Current Design Status
+      Team Communication
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-design-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Design Status
     </span>
   </a>
   
@@ -1105,6 +1132,15 @@
   <a href="#design-documentation" class="md-nav__link">
     <span class="md-ellipsis">
       Design Documentation
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-project-outcome" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Project Outcome
     </span>
   </a>
   
@@ -1143,48 +1179,102 @@
 
 
 <h1 id="fill-a-bot-pump-control">Fill-A-Bot Pump Control</h1>
-<p><strong>Clay Belsher | EGR 304</strong></p>
+<p><strong>Clay Belsher | EGR 304 | Fall 2026</strong></p>
 <h2 id="project-summary">Project Summary</h2>
-<p>Fill-A-Bot is an automated water-dispensing system designed to fill a container to a selected amount. The main controller coordinates the user controls, measurement subsystems, and pump board to start dispensing and stop at the target.</p>
-<p>My responsibility is the pump-control subsystem. My board receives commands from the main controller and controls the pump motor used to move water from the reservoir.</p>
+<p>Fill-A-Bot is an automated water-dispensing system designed to fill a container to a selected amount. The main controller coordinates the user interface, measurement subsystems, and pump control board.</p>
+<p>My responsibility is the design, manufacturing, programming, and testing of the pump-control subsystem.</p>
 <h2 id="my-contribution">My Contribution</h2>
-<p>My pump-control board uses a <strong>PIC18F57Q43 Curiosity Nano</strong> to receive and interpret two digital command signals from the main controller. The PIC then sends control signals to a <strong>DRV8871 H-bridge motor driver</strong>, which controls the direction of the pump motor.</p>
-<p>The subsystem uses the following two-bit commands:</p>
+<p>My pump-control board uses a <strong>PIC18F57Q43 Curiosity Nano</strong> and a <strong>DRV8871 H-bridge motor driver</strong> to control the water pump.</p>
+<p>The subsystem includes independent power distribution, voltage regulation, motor control, digital communication, input protection, and hardware debugging features.</p>
+<h2 id="final-hardware-specifications">Final Hardware Specifications</h2>
 <table>
 <thead>
 <tr>
-<th style="text-align: center;">Command</th>
+<th>Parameter</th>
+<th>Specification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microcontroller</td>
+<td>PIC18F57Q43 Curiosity Nano</td>
+</tr>
+<tr>
+<td>Motor driver</td>
+<td>DRV8871</td>
+</tr>
+<tr>
+<td>Input supply</td>
+<td>9V DC</td>
+</tr>
+<tr>
+<td>Control supply</td>
+<td>5V DC</td>
+</tr>
+<tr>
+<td>Voltage regulator</td>
+<td>L7805</td>
+</tr>
+<tr>
+<td>Current-limit resistor</td>
+<td>68kΩ</td>
+</tr>
+<tr>
+<td>Motor current regulation</td>
+<td>Approximately 0.94A</td>
+</tr>
+<tr>
+<td>Communication</td>
+<td>Direct digital signals</td>
+</tr>
+<tr>
+<td>Team connector</td>
+<td>8-pin ribbon header</td>
+</tr>
+<tr>
+<td>PCB design software</td>
+<td>KiCad</td>
+</tr>
+<tr>
+<td>Programming software</td>
+<td>MPLAB X IDE</td>
+</tr>
+</tbody>
+</table>
+<h2 id="team-communication">Team Communication</h2>
+<p>The final team communication protocol uses digital commands to start and stop the pump.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
 <th>Pump Operation</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">00</td>
+<td>00</td>
 <td>Stop</td>
 </tr>
 <tr>
-<td style="text-align: center;">01</td>
-<td>Forward</td>
+<td>01</td>
+<td>Forward / Start</td>
 </tr>
 <tr>
-<td style="text-align: center;">10</td>
-<td>Reserved / Stop</td>
+<td>10</td>
+<td>Stop</td>
 </tr>
 <tr>
-<td style="text-align: center;">11</td>
-<td>Reverse</td>
+<td>11</td>
+<td>Stop</td>
 </tr>
 </tbody>
 </table>
-<p>These are the commands sent to the PIC, not the direct input states of the DRV8871.</p>
-<p>My board also includes its own barrel-jack power input, a fuse, a voltage regulator, a ribbon connector for communication, and a debug LED and button. The boards communicate using direct pin-to-pin signals and a shared ground.</p>
-<h2 id="current-design-status">Current Design Status</h2>
-<p>The schematic includes the DRV8871 H-bridge in place of the original single-MOSFET motor driver. The H-bridge was selected because the design needs to control the motor in both forward and reverse directions.</p>
-<h2 id="current-design-status_1">Current Design Status</h2>
-<p>The pump-control PCB has been manufactured, assembled, programmed, and tested. The final design uses a DRV8871 H-bridge motor driver instead of the original MOSFET design.</p>
-<p>The board operates from a 9 V power supply, with a regulated 5 V supply for the PIC18F57Q43 Curiosity Nano. The measured supply voltages and 68 kΩ current-limit resistor were verified during subsystem testing.</p>
-<p>The pump-control board was successfully integrated with the main controller and demonstrated pump operation during system testing. The final design supports direct digital communication between subsystems through a ribbon cable.</p>
-<p>Forward and reverse pump operation and motor current were verified during subsystem testing. The completed pump-control board successfully operated within the integrated Fill-A-Bot system.</p>
+<p>Electrical polarity reversal was included separately for individual subsystem verification.</p>
+<p>Each subsystem uses its own power supply and shares a common ground through the ribbon connector.</p>
+<h2 id="final-design-status">Final Design Status</h2>
+<p>The pump-control PCB was manufactured, assembled, programmed, and tested.</p>
+<p>The final hardware successfully operated using a 9V power supply with a regulated 5V control rail.</p>
+<p>The subsystem was successfully integrated with the other Fill-A-Bot boards and demonstrated pump operation during the final team demonstration.</p>
 <h2 id="design-documentation">Design Documentation</h2>
 <table>
 <thead>
@@ -1196,28 +1286,43 @@
 <tbody>
 <tr>
 <td><a href="01-Block-Diagram/Block-Diagram/">Block Diagram</a></td>
-<td>Subsystem connections, signals, and design decisions</td>
+<td>Functional blocks, connections, and communication</td>
 </tr>
 <tr>
 <td><a href="02-Component-Selection/Component-Selection/">Component Selection</a></td>
-<td>Component choices, comparisons, and PIC configuration</td>
+<td>Component comparisons and design decisions</td>
 </tr>
 <tr>
 <td><a href="03-BOM/BOM/">Bill of Materials</a></td>
-<td>Parts used in the pump-control subsystem</td>
+<td>Components and purchasing information</td>
 </tr>
 <tr>
 <td><a href="04-Schematic/schematic/">Schematic</a></td>
-<td>Circuit operation, schematic image, PDF, and design files</td>
+<td>Circuit design and verification</td>
 </tr>
 <tr>
 <td><a href="05-Power-Budget/Power-Budget/">Power Budget</a></td>
-<td>Preliminary current and power calculations</td>
+<td>Final 9V power calculations</td>
+</tr>
+<tr>
+<td><a href="06-PCB-Design/PCB/">PCB Design</a></td>
+<td>PCB layout, manufacturing, and assembly</td>
+</tr>
+<tr>
+<td><a href="09-Hardware-V2/Hardware-V2/">Hardware V2.0</a></td>
+<td>Proposed hardware improvements</td>
+</tr>
+<tr>
+<td><a href="10-Resources/Resources/">Resources</a></td>
+<td>Downloadable project files and technical references</td>
 </tr>
 </tbody>
 </table>
+<h2 id="final-project-outcome">Final Project Outcome</h2>
+<p>The completed pump-control subsystem successfully demonstrated its primary function within the integrated Fill-A-Bot system.</p>
+<p>The project provided practical experience in schematic design, PCB manufacturing, soldering, embedded programming, hardware troubleshooting, and subsystem integration.</p>
 <h2 id="team-project">Team Project</h2>
-<p>Visit the <a href="https://egr304-2026-f-201.github.io/">Fill-A-Bot team website</a> for the overall project design and links to my teammates' individual datasheets.</p>
+<p>Visit the <a href="https://egr304-2026-f-201.github.io/">Fill-A-Bot Team Website</a> for the complete system design and my teammates' individual documentation.</p>
 
 
 
