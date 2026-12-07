@@ -159,3 +159,6 @@ The final block diagram represents the completed pump-control subsystem and its 
 Each functional block contributes to the electrical operation, automated dispensing, communication, or maintainability of the system.
 
 The completed design successfully demonstrated pump operation and communication with the main controller.
+## Downloadable Design Files
+
+- [Download Draw.io Block Diagram Source ZIP](Clays-block-diagram-source.zip)
