@@ -29,7 +29,7 @@
 
     
       
-        <title>BOM - EGR 304 Clay Data Sheet</title>
+        <title>Bill of Materials - EGR 304 Clay Data Sheet</title>
       
     
     
@@ -118,7 +118,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              BOM
+              Bill of Materials
             
           </span>
         </div>
@@ -638,7 +638,7 @@
           
   
   <span class="md-ellipsis">
-    BOM
+    Bill of Materials
   </span>
   
 
@@ -649,7 +649,7 @@
         
   
   <span class="md-ellipsis">
-    BOM
+    Bill of Materials
   </span>
   
 
@@ -776,9 +776,18 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#purchasing-plan" class="md-nav__link">
+  <a href="#purchasing-summary" class="md-nav__link">
     <span class="md-ellipsis">
-      Purchasing Plan
+      Purchasing Summary
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assembly-and-component-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Assembly and Component Changes
     </span>
   </a>
   
@@ -788,6 +797,24 @@
   <a href="#testing-and-verification" class="md-nav__link">
     <span class="md-ellipsis">
       Testing and Verification
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#future-component-improvements" class="md-nav__link">
+    <span class="md-ellipsis">
+      Future Component Improvements
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Conclusion
     </span>
   </a>
   
@@ -1282,9 +1309,18 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#purchasing-plan" class="md-nav__link">
+  <a href="#purchasing-summary" class="md-nav__link">
     <span class="md-ellipsis">
-      Purchasing Plan
+      Purchasing Summary
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assembly-and-component-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Assembly and Component Changes
     </span>
   </a>
   
@@ -1294,6 +1330,24 @@
   <a href="#testing-and-verification" class="md-nav__link">
     <span class="md-ellipsis">
       Testing and Verification
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#future-component-improvements" class="md-nav__link">
+    <span class="md-ellipsis">
+      Future Component Improvements
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Conclusion
     </span>
   </a>
   
@@ -1331,17 +1385,11 @@
   
 
 
-<hr />
-<p>title: Bill of Materials
-tags:
-  - Fill-A-Bot
-  - Pump Control
-  - EGR304</p>
-<hr />
 <h1 id="bill-of-materials">Bill of Materials</h1>
 <h2 id="overview">Overview</h2>
-<p>This is the bill of materials for my Fill-A-Bot pump-control subsystem. It includes the components from my KiCad schematic, the parts needed for the pump assembly, and the hardware being ordered for testing.</p>
-<p>Most of the basic components are already available in the lab. The larger components and connectors are included in the purchase requests.</p>
+<p>This is the final bill of materials for my Fill-A-Bot pump-control subsystem. It includes the components from my KiCad schematic, the parts required for the pump assembly, and the additional hardware used during development and testing.</p>
+<p>Most of the basic components were available through lab stock or existing component supplies. The larger components and connectors were included in the original purchase requests.</p>
+<p>The completed subsystem was manufactured, assembled, programmed, and successfully integrated with the other Fill-A-Bot subsystems.</p>
 <h2 id="complete-bill-of-materials">Complete Bill of Materials</h2>
 <table>
 <thead>
@@ -1349,8 +1397,8 @@ tags:
 <th>Reference</th>
 <th>Component / Value</th>
 <th style="text-align: right;">Design Qty</th>
-<th style="text-align: right;">Purchase Qty</th>
-<th>Source / Status</th>
+<th style="text-align: right;">Original Purchase Qty</th>
+<th>Source</th>
 </tr>
 </thead>
 <tbody>
@@ -1506,7 +1554,7 @@ tags:
 <td>PIC18F57Q43 Curiosity Nano</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">0</td>
-<td>Already owned</td>
+<td>Existing board; replacement required</td>
 </tr>
 <tr>
 <td>U3</td>
@@ -1517,9 +1565,10 @@ tags:
 </tr>
 </tbody>
 </table>
-<p>The KiCad BOM contains 23 grouped entries representing 24 individual component instances.</p>
+<p>The original KiCad BOM contains 23 grouped entries representing 24 individual component instances.</p>
+<p>The design quantity represents the number of components required for one PCB. The original purchase quantity includes components requested for assembly and available spares.</p>
 <h2 id="additional-pump-assembly-components">Additional Pump Assembly Components</h2>
-<p>These parts are needed for the pump assembly, connections, and breadboard testing. They are listed separately because they are not all individual components in the KiCad schematic.</p>
+<p>These components support the pump assembly, electrical connections, power distribution, and development process. They are listed separately because they are not all individual components in the KiCad schematic.</p>
 <table>
 <thead>
 <tr>
@@ -1540,25 +1589,31 @@ tags:
 <td>12V DC power adapter</td>
 <td style="text-align: right;">1</td>
 <td>Included with pump kit</td>
-<td>No separate purchase</td>
+<td>Originally considered</td>
+</tr>
+<tr>
+<td>9V DC power adapter</td>
+<td style="text-align: right;">1</td>
+<td>Available supply</td>
+<td>Final operating supply</td>
 </tr>
 <tr>
 <td>Water tubing and fittings</td>
 <td style="text-align: right;">1 set</td>
 <td>Included with pump kit</td>
-<td>No separate purchase</td>
+<td>Fluid connections</td>
 </tr>
 <tr>
 <td>Adafruit DRV8871 breakout board</td>
 <td style="text-align: right;">1</td>
 <td>DigiKey</td>
-<td>Breadboard testing</td>
+<td>Development and breadboard testing</td>
 </tr>
 <tr>
 <td>8-pin IDC ribbon sockets</td>
 <td style="text-align: right;">4</td>
 <td>DigiKey</td>
-<td>For ribbon connections</td>
+<td>Ribbon connections</td>
 </tr>
 <tr>
 <td>8-conductor ribbon cable</td>
@@ -1570,67 +1625,86 @@ tags:
 <td>5x20 mm fuse holders</td>
 <td style="text-align: right;">2</td>
 <td>DigiKey</td>
-<td>For the 1A fuse</td>
+<td>Original purchasing selection</td>
 </tr>
 </tbody>
 </table>
 <h2 id="component-selection">Component Selection</h2>
 <h3 id="microcontroller">Microcontroller</h3>
-<p>I'm using the PIC18F57Q43 Curiosity Nano for the control logic. It receives signals from the other boards and sends the motor-control signals to the H-bridge.</p>
-<p>I already have the PIC, so it does not need to be ordered.</p>
+<p>The PIC18F57Q43 Curiosity Nano provides the control logic for the pump-control subsystem.</p>
+<p>It receives digital signals from the other boards and sends the appropriate motor-control signals to the DRV8871 H-bridge.</p>
+<p>The original Curiosity Nano was already available and did not require an initial purchase. During hardware development, the original board stopped functioning and required replacement.</p>
+<p>After installing and programming the replacement microcontroller, the pump-control subsystem successfully operated during testing and team integration.</p>
 <h3 id="motor-driver">Motor Driver</h3>
-<p>The DRV8871 H-bridge controls the pump motor. It allows the motor to run in either direction, which is needed for the forward and reverse operation.</p>
-<p>Three DRV8871DDAR chips are included in the DigiKey request for the PCB and spares.</p>
+<p>The DRV8871 H-bridge controls the pump motor and supports electrical polarity reversal.</p>
+<p>The original MOSFET-based design was replaced with the H-bridge to satisfy the motor polarity reversal requirement.</p>
+<p>Three DRV8871DDAR chips were included in the original DigiKey purchase request for PCB assembly and spares.</p>
 <p><a href="https://www.digikey.com/en/products/detail/texas-instruments/DRV8871DDAR/5639726">DRV8871 Motor Driver - DigiKey</a></p>
-<p>The current-limit resistor is R1, which is 68k ohms.</p>
-<p>The nominal current-trip calculation is:</p>
+<p>The current-limit resistor is R1, which has a resistance of 68k ohms.</p>
+<p>The nominal current regulation calculation is:</p>
 <p><code>I_TRIP = 64 / 68 = 0.94 A</code></p>
-<p>This value will be checked once the pump is available for testing.</p>
+<p>The installed resistor value was verified during hardware troubleshooting.</p>
+<p>The calculated threshold represents the nominal motor current regulation setting rather than the measured operating current of the pump.</p>
+<p>The DRV8871 successfully controlled the pump during hardware testing and final integration.</p>
 <h3 id="breadboard-testing">Breadboard Testing</h3>
 <p>The DRV8871DDAR is a surface-mount component, so it cannot plug directly into a breadboard.</p>
-<p>One Adafruit DRV8871 breakout board is included in the DigiKey order to make testing easier before assembling the PCB.</p>
-<p>The breakout board will be used to test the pump and motor-control signals. Header pins will need to be soldered before using it on a breadboard.</p>
+<p>One Adafruit DRV8871 breakout board was included in the original DigiKey purchase request to support preliminary testing before PCB assembly.</p>
+<p>The breakout board was intended to provide easier access to motor-control signals and power connections during development.</p>
+<p>The final manufactured PCB uses the DRV8871DDAR surface-mount component.</p>
 <h3 id="fuse-protection">Fuse Protection</h3>
-<p>The board uses a 1A slow-blow fuse on the power input.</p>
-<p>Three Littelfuse 0218001.MXP fuses and two fuse holders are included in the DigiKey request.</p>
+<p>The board was designed with a 1A slow-blow fuse on the power input.</p>
+<p>Three Littelfuse 0218001.MXP fuses and two fuse holders were included in the original DigiKey purchase request.</p>
 <p><a href="https://www.digikey.com/en/products/detail/littelfuse-inc/0218001-MXP/777598">1A Slow-Blow Fuse - DigiKey</a></p>
-<p>The fuse rating will be checked against the pump's actual current during testing.</p>
+<p>During assembly, compatibility issues were encountered between the fuse and fuse holder.</p>
+<p>Future hardware revisions should improve fuse-holder selection and input protection to simplify assembly and reduce the possibility of electrical damage.</p>
+<p>Additional measurements of pump operating and startup current would help verify the appropriate fuse rating.</p>
 <h3 id="power-supply">Power Supply</h3>
-<p>The pump-control subsystem is designed around a 12V DC supply.</p>
-<p>The L7805 voltage regulator provides 5V for the control circuitry. The pump kit includes a 12V adapter, so a separate power adapter is not being ordered.</p>
+<p>The original pump-control subsystem design considered a 12V DC supply.</p>
+<p>However, the completed hardware successfully operated using a 9V DC power supply.</p>
+<p>The L7805 voltage regulator provides a regulated 5V supply for the microcontroller and supporting control circuitry.</p>
+<p>The motor driver receives power from the nominal 9V supply, keeping the higher-current motor load separate from the regulated control supply.</p>
+<p>Operating from 9V also reduces the estimated heat dissipation of the linear voltage regulator compared with the original 12V design.</p>
+<p>Additional calculations are included in the Power Budget section.</p>
 <h3 id="pump">Pump</h3>
 <p>The selected pump is the Gikfun EK1912 R385 12V diaphragm water pump kit.</p>
-<p>The kit includes the pump, power adapter, and tubing needed for initial testing.</p>
+<p>The kit includes the pump, power adapter, and tubing needed for the fluid dispensing system.</p>
 <ul>
 <li>Vendor: Amazon</li>
 <li>Quantity: 1</li>
-<li>Price: $18.98</li>
+<li>Original price: $18.98</li>
+<li>Rated voltage: 12V</li>
+<li>Final demonstrated supply voltage: 9V</li>
 </ul>
 <p><a href="https://www.amazon.com/dp/B07DW4WRV8">Gikfun EK1912 Pump Kit - Amazon</a></p>
+<p>Although the pump is rated for 12V operation, successful pump operation was demonstrated using the final 9V system supply.</p>
+<p>The pump was connected to the output of the DRV8871 motor driver.</p>
 <h3 id="team-communication">Team Communication</h3>
 <p>The subsystem uses an eight-pin ribbon connector for communication with the other Fill-A-Bot boards.</p>
-<p>The planned connections are:</p>
+<p>The team interface assigns the following connections:</p>
 <ul>
 <li>Pins 1-5: Digital signals</li>
 <li>Pins 6-7: Analog signals</li>
 <li>Pin 8: Common ground</li>
 </ul>
 <p>Each board has its own power input. The boards communicate through direct pin-to-pin signals rather than I2C or UART.</p>
-<p>The planned motor-control commands are:</p>
+<p>The intended motor-control commands are:</p>
 <ul>
 <li>00 = Stop</li>
-<li>01 = Forward</li>
+<li>01 = Forward / Start</li>
+<li>10 = Reserved / Stop</li>
 <li>11 = Reverse</li>
 </ul>
-<h2 id="purchasing-plan">Purchasing Plan</h2>
-<p>The parts that aren't available in the lab are included in two purchase requests.</p>
-<p><strong>DigiKey:</strong> DRV8871 motor drivers, one Adafruit DRV8871 breakout board for breadboard testing, fuses, fuse holders, power connector, pump connector, and ribbon cable components.</p>
+<p>During final integration, the primary operating requirement was starting and stopping the pump in response to the main controller.</p>
+<p>The ribbon connector provided the communication signals and shared ground reference required for successful integration.</p>
+<h2 id="purchasing-summary">Purchasing Summary</h2>
+<p>The original components that were not available through lab stock were included in two purchase requests.</p>
+<p><strong>DigiKey:</strong> DRV8871 motor drivers, one Adafruit DRV8871 breakout board, fuses, fuse holders, power connector, pump connector, and ribbon cable components.</p>
 <p><strong>Amazon:</strong> Gikfun EK1912 R385 12V pump kit, including the power adapter and tubing.</p>
 <table>
 <thead>
 <tr>
 <th>Vendor</th>
-<th style="text-align: right;">Estimated Cost</th>
+<th style="text-align: right;">Original Estimated Cost</th>
 </tr>
 </thead>
 <tbody>
@@ -1648,22 +1722,98 @@ tags:
 </tr>
 </tbody>
 </table>
-<p>The purchase requests will be sent to the instructor for approval before ordering. Prices are estimates before tax and shipping.</p>
+<p>The original purchasing estimate does not include taxes, shipping, replacement microcontrollers, or additional components obtained during hardware development.</p>
+<h2 id="assembly-and-component-changes">Assembly and Component Changes</h2>
+<p>Several component-related issues were encountered during assembly and testing.</p>
+<ul>
+<li>Additional passive components were obtained during PCB assembly.</li>
+<li>Fuse-holder compatibility required further investigation.</li>
+<li>The original Curiosity Nano required replacement.</li>
+<li>The debug LED circuit experienced reliability issues.</li>
+<li>The final operating supply was changed from the originally considered 12V supply to 9V.</li>
+</ul>
+<p>These experiences helped identify improvements for future hardware revisions.</p>
+<p>The primary circuit architecture remained based on the PIC18F57Q43 Curiosity Nano, DRV8871 motor driver, and L7805 voltage regulator.</p>
 <h2 id="testing-and-verification">Testing and Verification</h2>
-<p>Once the parts arrive, I'll test the pump with the motor driver and check the current draw. I'll also verify the 5V regulator output and make sure the ribbon connections work with the other boards.</p>
-<p>Any changes needed after testing will be updated in the schematic and BOM.</p>
+<p>Following PCB assembly, electrical and functional checks were performed to verify the operation of the pump-control subsystem.</p>
+<table>
+<thead>
+<tr>
+<th>Verification Item</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nominal 9V motor supply</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Regulated 5V control supply</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Ground continuity</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Ribbon connector continuity</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>68k ohm current-limit resistor</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Microcontroller programming</td>
+<td>Successful</td>
+</tr>
+<tr>
+<td>Pump operation</td>
+<td>Successful</td>
+</tr>
+<tr>
+<td>Team communication</td>
+<td>Successful</td>
+</tr>
+<tr>
+<td>Final system integration</td>
+<td>Successful</td>
+</tr>
+</tbody>
+</table>
+<p>The completed subsystem successfully controlled the pump during individual hardware testing and the final team demonstration.</p>
+<p>Additional measurements of motor operating current, startup current, and regulator temperature would improve future component selection and power-budget accuracy.</p>
+<h2 id="future-component-improvements">Future Component Improvements</h2>
+<p>Future revisions of the pump-control board should consider:</p>
+<ul>
+<li>Improved input voltage protection.</li>
+<li>A more suitable fuse and fuse-holder combination.</li>
+<li>Improved LED current-limiting circuitry.</li>
+<li>More accessible test points.</li>
+<li>Additional motor current monitoring.</li>
+<li>Improved mechanical mounting and connector placement.</li>
+</ul>
+<p>These improvements are discussed further in the Hardware V2.0 section.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>The final component selections allowed the pump-control subsystem to successfully perform its primary function within the Fill-A-Bot system.</p>
+<p>The completed design integrated motor control, voltage regulation, digital communication, and hardware debugging features onto a single manufactured PCB.</p>
+<p>The development and assembly process also identified several opportunities to improve component reliability, electrical protection, and ease of assembly in future revisions.</p>
 <h2 id="project-information">Project Information</h2>
 <p><strong>Project:</strong> Fill-A-Bot</p>
 <p><strong>Course:</strong> EGR304 - Fall 2026</p>
 <p><strong>Subsystem:</strong> Pump Control</p>
 <p><strong>Student:</strong> Clay Belsher</p>
-<p>The component list was exported from my KiCad schematic and updated to include the parts needed for the pump assembly.</p>
+<p>The component list is based on the original KiCad schematic and the additional components required for pump assembly, development, and testing.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 
