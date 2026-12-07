@@ -10,156 +10,67 @@ tags:
 
 ## Overview
 
-My subsystem controls the Fill-A-Bot water pump using a PIC18F57Q43 Curiosity Nano and a DRV8871 H-bridge motor driver.
+My subsystem controls the water pump for Fill-A-Bot. The main controller decides when dispensing should start and stop. It sends that command to my board through the eight-pin ribbon connector. My PIC18F57Q43 Curiosity Nano reads the command and drives the pump through a DRV8871 H-bridge.
 
-The main control board sends two digital command signals through the eight-pin ribbon connector. The microcontroller reads these signals and controls the motor driver through RD6 and RD7.
-
-The board is powered locally through a 9V DC barrel jack. The L7805 voltage regulator provides 5V to the microcontroller, while the DRV8871 uses the 9V motor supply.
-
-The final block diagram represents the manufactured and assembled pump-control subsystem used during the final team demonstration.
+My board receives power through its own 9 V DC barrel jack. The 9 V supply powers the motor driver, and an L7805 regulator supplies 5 V to the control electronics. The ribbon cable carries the command signals and a common ground reference.
 
 ## Final Individual Block Diagram
 
-![Fill-A-Bot Pump Control Block Diagram](clays%20diagram.drawio%281%29.png)
+![Final Fill-A-Bot pump-control block diagram](clays%20diagram.drawio%281%29.png)
 
-## Functional Block Descriptions
+## How Each Block Supports the Product Requirements
 
-### Power Input
-
-The 9V DC barrel jack provides independent power to the pump-control subsystem.
-
-Providing each subsystem with its own power input prevents motor operating current from passing through the team communication connector.
-
-This supports reliable operation and simplifies integration between the individual boards.
-
-### Power Protection
-
-The input protection circuitry includes fuse protection to reduce the risk of damage caused by excessive current.
-
-This is particularly important because the subsystem includes a motor that can experience changes in current during startup and operation.
-
-Improved power protection is also identified as an opportunity for Hardware V2.0.
-
-### Voltage Regulation
-
-The L7805 voltage regulator converts the nominal 9V input into a regulated 5V supply for the control electronics.
-
-Separating the regulated control supply from the motor supply allows the microcontroller to operate without directly supplying the pump motor current.
-
-This supports reliable control and communication during dispensing.
-
-### PIC18F57Q43 Curiosity Nano
-
-The microcontroller receives digital commands from the main controller and determines the required pump operation.
-
-The PIC provides the logic signals needed by the DRV8871 motor driver.
-
-This allows the pump to start and stop automatically in response to the main controller, supporting the team's requirement for controlled liquid dispensing.
-
-### DRV8871 H-Bridge Motor Driver
-
-The DRV8871 supplies the current required by the pump motor while receiving low-current digital control signals from the microcontroller.
-
-The H-bridge also allows electrical polarity reversal for individual subsystem verification.
-
-The 68kΩ current-limit resistor establishes a nominal current regulation threshold of approximately 0.94A.
-
-This block supports controlled motor operation while keeping the motor current separate from the microcontroller GPIO pins.
-
-### Water Pump
-
-The water pump moves water from the reservoir into the receiving container.
-
-The pump operates when the main controller sends the appropriate start command and stops when the dispensing process is complete.
-
-This directly supports the primary product requirement of automated liquid dispensing.
-
-### Team Communication Interface
-
-The eight-pin ribbon connector provides digital communication signals and a common ground reference between the subsystem boards.
-
-Direct digital communication eliminates the need for UART or I2C between the individual subsystems.
-
-This simplifies communication and allows the pump-control board to respond to commands from the main controller.
-
-### Debugging Interface
-
-The debug LED, pushbutton, test points, and spare GPIO connections provide additional access for hardware testing and troubleshooting.
-
-These features supported individual subsystem verification before integration with the completed Fill-A-Bot system.
+| Functional block | Role in the final design | Product requirement it supports |
+|---|---|---|
+| 9 V barrel jack and input fuse | The barrel jack supplies the pump board independently. The fuse provides overcurrent protection on the input. | Each subsystem can be powered and tested individually, and motor current stays on the pump board. |
+| L7805 voltage regulator | Converts the 9 V input to 5 V for the Curiosity Nano and control circuitry. | The controller has a regulated supply while the motor runs from the 9 V rail. |
+| Eight-pin ribbon connector | Carries two digital command signals from the main controller and provides a common ground between boards. | The main controller can coordinate pumping with the scale and flow-sensing subsystems. |
+| PIC18F57Q43 Curiosity Nano | Reads the command bits and the pump-enable jumper, then sets the two motor-driver inputs. | The dispenser can start automatically, stop at the selected target, and respond to the user's stop command. |
+| DRV8871 H-bridge | Switches motor current and sets the polarity across the pump terminals. | The board can drive the pump during dispensing and demonstrate electrical polarity reversal during subsystem testing. |
+| Water pump | Moves water from the reservoir through the tubing to the receiving container. | The system physically dispenses the selected amount of water. |
+| Pushbutton, debug LED, test points, and spare GPIO header | Provide access to local controls, status, supply voltages, and signals during troubleshooting. | The pump board can be tested before connecting it to the rest of the system. |
 
 ## Final Connections
 
-| Connection | Purpose |
+| Connection | Function |
 |---|---|
-| Ribbon pin 1 - RC2 | CMD1 digital input |
-| Ribbon pin 2 - RC3 | CMD0 digital input |
-| Ribbon pin 8 - GND | Common ground between boards |
-| L7805 output - VTG | Regulated 5V supply |
-| RD7 - IN1 | Motor driver control |
-| RD6 - IN2 | Motor driver control |
-| JP1 - RA2 | Active-low pump enable |
-| DRV8871 OUT1 and OUT2 | Pump motor connections |
-| 9V - VM | Motor driver power supply |
+| J1 barrel jack to the motor supply | Provides the nominal 9 V input. |
+| L7805 output to VTG | Provides regulated 5 V to the Curiosity Nano. |
+| J3 ribbon pins 1 and 2 | Carry the two command signals from the main board. The final pump firmware reads RC3 as the high bit and RC2 as the low bit. |
+| J3 ribbon pin 8 | Provides the common ground reference between boards. |
+| JP1 to RA2 | Enables pump operation when the jumper pulls RA2 low. |
+| RD7 to IN1 and RD6 to IN2 | Carry the PIC's control outputs to the DRV8871. |
+| DRV8871 OUT1 and OUT2 to J2 | Apply the selected polarity across the pump motor. |
 
 ## Final Team Command Logic
 
-| CMD1 | CMD0 | Pump Function |
+The table shows automatic operation with JP1 installed and the local test button released.
+
+| High bit (RC3) | Low bit (RC2) | Pump response |
 |---|---|---|
 | 0 | 0 | Stop |
-| 0 | 1 | Forward / Start |
+| 0 | 1 | Run forward |
 | 1 | 0 | Stop |
 | 1 | 1 | Stop |
 
-The final team communication protocol uses 01 to start the pump and 00 to stop it.
+During a fill, the main controller sends `01` to start the pump. When the scale reports that the target has been reached, the main controller sends `00` to stop it. Removing JP1 disables the pump for every command.
 
-Manual forward and reverse operation were included separately for individual subsystem verification.
-
-These commands represent the subsystem communication protocol rather than the direct input truth table of the DRV8871.
-
-## Product Requirements
-
-| Functional Block | Contribution to Product Requirements |
-|---|---|
-| Power input | Independent subsystem operation |
-| Power protection | Electrical reliability |
-| Voltage regulator | Stable control voltage |
-| Microcontroller | Automated pump control |
-| Motor driver | Controlled motor operation |
-| Water pump | Liquid dispensing |
-| Ribbon connector | Coordinated system operation |
-| Debugging interface | Testing and maintainability |
+I also included a manual test mode. With the team command at `00` and JP1 installed, the local pushbutton can run the pump. The Nano button selects motor polarity while the pump is stopped. This let me check forward and reverse polarity independently of the team's dispensing sequence.
 
 ## Design Decisions
 
-The original MOSFET motor-control design was replaced with the DRV8871 H-bridge to allow electrical polarity reversal.
+I originally planned to use a single MOSFET to switch the pump on and off. I changed to the DRV8871 because the subsystem also needed to demonstrate reversed voltage across the motor terminals. The H-bridge lets the PIC control both motor polarity and on/off operation using RD6 and RD7.
 
-A 68kΩ current-limit resistor sets the approximate motor driver current regulation threshold to 0.94A.
+I used a 68 kΩ resistor at R1 to set the DRV8871's nominal current-regulation threshold. Using the design equation, 64 divided by 68 gives approximately 0.94 A. This is the calculated driver setting. The pump's actual operating current depends on the load.
 
-The pump uses a separate motor power path because it requires more current than the microcontroller can supply directly. All control and motor grounds share a common reference.
-
-Power is not supplied through the team ribbon connector.
-
-The final hardware operates from a 9V supply with a regulated 5V control rail.
-
-The final team communication protocol was simplified to focus on reliable starting and stopping of the pump during dispensing.
+The motor receives power through the DRV8871 from the 9 V supply. This keeps motor current out of the PIC pins, the 5 V regulator, and the team ribbon cable. A shared ground gives both boards a reference for reading the command signals.
 
 ## Hardware Verification
 
-The completed subsystem was tested before integration with the other Fill-A-Bot boards.
+During bench testing, I measured 9 V at the motor supply and 5 V at VTG. I checked continuity through the ribbon connector and measured 68 kΩ across R1. After installing and programming the replacement Curiosity Nano, I ran the pump with water.
 
-Testing included verification of the motor supply voltage, regulated control voltage, communication connections, motor driver operation, and microcontroller programming.
-
-The pump-control subsystem successfully operated during individual testing and the final team demonstration.
-
-## Conclusion
-
-The final block diagram represents the completed pump-control subsystem and its relationship with the other Fill-A-Bot boards.
-
-Each functional block contributes to the electrical operation, automated dispensing, communication, or maintainability of the system.
-
-The completed design successfully demonstrated pump operation and communication with the main controller.
+During the final team demonstration, the main controller started the pump and stopped it when the scale reported that the target had been reached. This verified the complete control path from the team's dispensing command through my board to the pump.
 
 ## Downloadable Design Files
 
-- [Download Final Draw.io Block Diagram Source ZIP](Clays-block-diagram-source%283%29.zip)
+- [Download the final Draw.io block diagram source ZIP](Clays-block-diagram-source.zip)
