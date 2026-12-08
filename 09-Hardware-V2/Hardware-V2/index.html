@@ -1155,6 +1155,7 @@
 <p>One of the biggest improvements would be better power protection for the PIC18F57Q43 Curiosity Nano. During development, the original microcontroller stopped functioning and had to be replaced. A future revision would include improved voltage protection, reverse polarity protection, and a more suitable fuse holder.</p>
 <h3 id="pcb-layout-and-assembly">PCB Layout and Assembly</h3>
 <p>The next PCB revision would provide additional spacing between components to make soldering and troubleshooting easier. Larger and more accessible test points would also allow voltage and logic signals to be measured more efficiently during testing.</p>
+<p>On my <a href="../../04-Schematic/schematic/">pump-control schematic</a>, F1 is the input fuse. The fuse holder I had did not fit the PCB footprint, so I wired it off the board. For V2.0, I would print the footprint at actual size and check it against the holder before ordering the PCB. I would also route the 5 V output from U1 directly to the VTG pin on U2 so the board no longer needs the jumper I added during testing.</p>
 <h3 id="led-status-indicator">LED Status Indicator</h3>
 <p>The onboard LED indicator experienced reliability issues during development. A future design would improve the LED circuit by verifying the current-limiting resistor value and ensuring that the LED operates within the microcontroller's output current limits.</p>
 <h3 id="pump-control">Pump Control</h3>
