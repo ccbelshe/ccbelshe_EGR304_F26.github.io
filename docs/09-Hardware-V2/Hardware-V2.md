@@ -14,6 +14,8 @@ One of the biggest improvements would be better power protection for the PIC18F5
 
 The next PCB revision would provide additional spacing between components to make soldering and troubleshooting easier. Larger and more accessible test points would also allow voltage and logic signals to be measured more efficiently during testing.
 
+On my [pump-control schematic](../04-Schematic/schematic.md), F1 is the input fuse. The fuse holder I had did not fit the PCB footprint, so I wired it off the board. For V2.0, I would print the footprint at actual size and check it against the holder before ordering the PCB. I would also route the 5 V output from U1 directly to the VTG pin on U2 so the board no longer needs the jumper I added during testing.
+
 ### LED Status Indicator
 
 The onboard LED indicator experienced reliability issues during development. A future design would improve the LED circuit by verifying the current-limiting resistor value and ensuring that the LED operates within the microcontroller's output current limits.
